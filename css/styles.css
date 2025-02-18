@@ -53,6 +53,8 @@ h2 {
 
 .page-main {
     text-align: center;
+    
+    font-family: Lucida Console,Lucida Sans Typewriter,monaco,Bitstream Vera Sans Mono,monospace; 
 }
 
 .page-main a {
@@ -64,10 +66,12 @@ h2 {
     text-align: left;
     margin: 5px;
     color: var(--footerColor);
+    font-family: Lucida Console,Lucida Sans Typewriter,monaco,Bitstream Vera Sans Mono,monospace; 
 }
 
 .page-footer a {
     color: var(--footerColor);
     background-color: transparent;
     text-decoration: underline;
+    
 }
