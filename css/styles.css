@@ -1,24 +1,33 @@
 :root {
-    --footerColor: #A0A0A0;
     --mainColor: #FAFAFA;
+    --footerColor: #D8D8D8;
+    --monoFonts: "Lucida Console", "Lucida Sans Typewriter", Monaco, "Bitstream Vera Sans Mono", monospace;
+    /* Soft dark halo behind text, so it stays readable on light parts of the photo */
+    --textShadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
 
 html,
 body {
     margin: 0;
     height: 100%;
-    font-family: "Roboto", sans-serif;
+    font-family: var(--monoFonts);
     color: var(--mainColor);
 }
 
 body {
-
-    /* background-color: #303F9F; */
-    background-image: url('/img/background-img.jpg');
+    background-color: #1E2430; /* shown while the photo loads */
+    /* Two layers: a dark gradient on top (darker at the top and bottom,
+       where the text is), and the photo underneath it */
+    background-image:
+        linear-gradient(to bottom,
+            rgba(0, 0, 0, 0.55) 0%,
+            rgba(0, 0, 0, 0.3) 45%,
+            rgba(0, 0, 0, 0) 60%,
+            rgba(0, 0, 0, 0.6) 100%),
+        url('../img/background.webp');
     background-repeat: no-repeat;
-    background-size: 100% 100vh;
-    /* background-attachment: fixed; */
-
+    background-size: cover;
+    background-position: center;
 }
 
 .wrapper {
@@ -27,55 +36,55 @@ body {
     grid-template-rows: 1fr auto;
 }
 
-main {
-    margin: auto;
-    width: 50%;
-    padding-bottom: 40vh;
-}
-
-h1 {
-    font-size: 3.5rem;
-    margin: 1vh;
-    padding: 0;
-}
-
-h2 {
-    font-size: 2.5rem;
-    margin: 3vh;
-    padding: 0;
-
-}
-
-.links {
-    font-size: 1.5rem;
-
-}
-
+/* Content sits in the upper part of the screen, above the mountains */
 .page-main {
+    align-self: start;
+    margin: 20vh auto 0;
+    width: min(90%, 40rem);
     text-align: center;
-    
-    font-family: Lucida Console,Lucida Sans Typewriter,monaco,Bitstream Vera Sans Mono,monospace; 
+    text-shadow: var(--textShadow);
 }
 
 .page-main a {
     color: var(--mainColor);
 }
 
+h1 {
+    font-size: 3.5rem;
+    margin: 1vh;
+}
+
+.links {
+    font-size: 1.5rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+/* Icons can't use text-shadow, so they get the equivalent filter */
+.links .icon,
+.contact .icon {
+    filter: drop-shadow(var(--textShadow));
+}
+
 .page-footer {
-    font-size: x-small;
-    text-align: left;
+    font-size: 0.75rem;
     margin: 5px;
     color: var(--footerColor);
-    font-family: Lucida Console,Lucida Sans Typewriter,monaco,Bitstream Vera Sans Mono,monospace; 
+    text-shadow: var(--textShadow);
 }
 
 .page-footer a {
     color: var(--footerColor);
-    background-color: transparent;
-    text-decoration: underline;
-    
 }
 
 .page-footer p {
-    margin: 0px 0;
+    margin: 0;
+}
+
+/* Inline SVG icons: sized relative to the surrounding text, coloured by `color` */
+.icon {
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
 }
